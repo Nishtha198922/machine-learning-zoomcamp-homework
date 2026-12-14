@@ -1,0 +1,28 @@
+# ML Zoomcamp 2026 - Homework 10: Kubernetes and Model Serving
+
+## Answers
+
+| Question | Answer |
+|---|---|
+| Q1 | 0.770 |
+| Q2 | kind and kubectl not installed yet |
+| Q3 | Pod |
+| Q4 | ClusterIP |
+| Q5 | kind load docker-image |
+| Q6 | 9696 |
+| Q7 | app: subscription |
+| Q8 | 3 |
+
+## Q1 - how I got it
+Docker was not available on my machine, so I ran the Homework 5 API directly
+with the same pinned versions from pyproject.toml (fastapi 0.119.1,
+numpy 2.3.3, scikit-learn 1.7.2, uvicorn 0.38.0):
+
+    python -m uvicorn predict:app --port 9696
+    python q6_test.py
+
+Output: {'conversion_probability': 0.769799, 'conversion': True}
+
+## Q6-Q8
+Values read from deployment.yaml (containerPort), service.yaml (selector)
+and hpa.yaml (maxReplicas) in the course repo.
